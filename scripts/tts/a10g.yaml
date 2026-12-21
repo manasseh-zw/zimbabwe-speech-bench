@@ -1,0 +1,97 @@
+# Fresh on-demand A10G for the full Zimbabwe Speech Bench release 20261220a TTS
+# evaluation (all systems, with open-weight Higgs TTS 3 in its own vLLM-Omni
+# environment). Do NOT use --retry-until-up, multi-region fan-out, or rapid
+# provisioning retries on this account. Launch only after hydrating locally
+# reviewed harness code and with AWS SSO restored.
+#
+#   sky launch -c zim-tts-20261220a scripts/tts/a10g.yaml \
+#     --env RUN_ID=zimbabwe-tts-bench-20261221a \
+#     --env S3_PREFIX=benchmarks/tts/zimbabwe-speech-bench-20261221a
+name: zim-tts-bench-20261221a
+workdir: .
+resources:
+  infra: aws/us-east-1
+  instance_type: g5.xlarge
+  accelerators: A10G:1
+  cpus: 4
+  memory: 16
+  disk_size: 150
+  use_spot: false
+file_mounts:
+  /home/ubuntu/.cache/huggingface/token: ~/.cache/huggingface/token
+envs:
+  RUN_ID: zimbabwe-tts-bench-20261221a
+  S3_BUCKET: teleagents-research-102431378819-us-east-1
+  S3_PREFIX: benchmarks/tts/zimbabwe-speech-bench-20261221a
+  HF_HOME: /home/ubuntu/hf-cache
+  HF_TOKEN_PATH: /home/ubuntu/.cache/huggingface/token
+  AWS_DEFAULT_REGION: us-east-1
+  PYTHONUNBUFFERED: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  OMP_NUM_THREADS: "4"
+setup: |
+  set -euo pipefail
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq --no-install-recommends espeak-ng libsndfile1
+  command -v uv >/dev/null || pip install -q uv
+
+  BASE=/home/ubuntu/zim-tts-base-env
+  AFRICA=/home/ubuntu/zim-tts-africa-env
+  OMNI=/home/ubuntu/zim-tts-omni-africa-env
+  MMS=/home/ubuntu/zim-tts-mms-env
+  INZWA=/home/ubuntu/zim-tts-inzwa-env
+  VLLM=/home/ubuntu/zim-tts-vllm-env
+
+  for envdir in "$BASE" "$AFRICA" "$OMNI" "$MMS" "$INZWA"; do
+    test -x "$envdir/bin/python" || uv venv --python 3.11 "$envdir"
+  done
+
+  # Pinned open-weight Higgs TTS 3 via vLLM-Omni 0.32.0 (Python 3.12/CUDA 13).
+  if ! test -x "$VLLM/bin/python"; then
+    uv venv --python 3.12 "$VLLM"
+    uv pip install --python "$VLLM/bin/python" vllm==0.32.0 --torch-backend=cu130
+    uv pip install --python "$VLLM/bin/python" vllm-omni==0.32.0 soundfile
+  fi
+
+  # Base OmniVoice / Taura / hydration / publishing.
+  uv pip install --python "$BASE/bin/python" torch==2.8.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+  uv pip install --python "$BASE/bin/python" \
+    'omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git@08be0b4ccbac3e13e374e86fbfead4b4cac343e2' \
+    transformers==5.3.0 accelerate librosa==0.11.0 numpy==2.2.6 \
+    soundfile==0.13.1 pyarrow boto3 jiwer==4.0.0 huggingface_hub
+
+  # Africa-TTS (pocket-tts torch backend, africa-g2p front end, espeak-ng).
+  uv pip install --python "$AFRICA/bin/python" torch==2.8.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+  uv pip install --python "$AFRICA/bin/python" \
+    'africa-tts[torch]==0.4.1' 'africa-g2p[english]' \
+    'pocket-tts==4.0.1' 'tokenizers==0.23.3' \
+    numpy==2.2.6 soundfile==0.13.1 huggingface_hub boto3
+
+  # AfriSpeech OmniVoice-Africa fork with IPA conversion.
+  uv pip install --python "$OMNI/bin/python" torch==2.8.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+  uv pip install --python "$OMNI/bin/python" \
+    'omnivoice @ git+https://github.com/AfriSpeech/OmniVoice.git@944e12b91c4a304c0c1bba3bd4ce96b00b5e6259' \
+    transformers==5.3.0 accelerate peft librosa==0.11.0 numpy==2.2.6 \
+    soundfile==0.13.1 'africa-g2p[english]' phonemizer huggingface_hub boto3
+
+  # Fixed-voice MMS-TTS Shona.
+  uv pip install --python "$MMS/bin/python" torch==2.8.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+  uv pip install --python "$MMS/bin/python" \
+    transformers==4.57.1 sentencepiece numpy==2.2.6 soundfile==0.13.1 \
+    huggingface_hub boto3
+
+  # Frozen Inzwa ASR scoring, bootstrap analysis and publishing.
+  uv pip install --python "$INZWA/bin/python" torch==2.8.0 torchaudio==2.8.0 \
+    --index-url https://download.pytorch.org/whl/cu128
+  uv pip install --python "$INZWA/bin/python" \
+    transformers==4.57.1 accelerate numpy==2.2.6 soundfile==0.13.1 \
+    jiwer==4.0.0 huggingface_hub boto3
+
+  chmod +x /home/ubuntu/sky_workdir/scripts/tts/run_all.sh
+run: |
+  set -euo pipefail
+  bash scripts/tts/run_all.sh

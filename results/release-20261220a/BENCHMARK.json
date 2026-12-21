@@ -1,0 +1,947 @@
+{
+  "release": "20261220a",
+  "repo_id": "Teleagents/zimbabwe-speech-bench",
+  "previous_revision": "1525fb56321bb0cc30dd301673271450138d2b5c",
+  "previous_release": "20261219a",
+  "seed": 42,
+  "source_manifest_sha256": "2138727c838a23e6ea0327e4122cf44cfd10674184e1a5fa45707b8933eb78b2",
+  "manifest_sha256": "dd8c51976437dc4f7103f3d91fdde0f63f261e47082f56cd12d4156b4c59b92c",
+  "selection_sha256": "3b12adf9e4e8b92e84a2d37f9484e3a1131997eb66a503fc4bfbf96c66c7ae30",
+  "tts_panels_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+  "core_columns": [
+    "id",
+    "audio",
+    "text",
+    "language",
+    "domain",
+    "duration",
+    "speaker_id"
+  ],
+  "manifest_sidecar_fields": [
+    "id",
+    "config",
+    "text",
+    "language",
+    "domain",
+    "duration",
+    "speaker_id",
+    "source_dataset",
+    "source_revision",
+    "audio_sha256",
+    "text_sha256",
+    "char_count",
+    "word_count"
+  ],
+  "manifest_note": "Complementary provenance/count fields moved out of core Parquet columns into manifest.jsonl; optional source_id/source_url/source_citation/review_status carry panel provenance. text_sha256 is SHA-256 of exact UTF-8 text; char_count is Unicode code points; word_count is whitespace tokens.",
+  "audio": {
+    "default": "16 kHz mono FLAC embedded bytes, unchanged from the staged source release",
+    "tts_sna_clone_reference": "24 kHz mono float32 WAV embedded bytes, copied verbatim from the pinned Taura Hub revision",
+    "text_only_tts_rows": "audio=null and duration=null; speaker_id=null; audio_sha256=null"
+  },
+  "configs": {
+    "asr_sna_fleurs": {
+      "clips": 925,
+      "hours": 3.8181666666666665,
+      "speakers": 0,
+      "primary": true,
+      "language": "sna",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 132498,
+      "words": 15893
+    },
+    "asr_sna_waxal": {
+      "clips": 778,
+      "hours": 3.9984333333333333,
+      "speakers": 46,
+      "primary": true,
+      "language": "sna",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 152290,
+      "words": 18603
+    },
+    "asr_sna_curated_150": {
+      "clips": 150,
+      "hours": 0.24832598958333332,
+      "speakers": 1,
+      "primary": false,
+      "language": "sna",
+      "task": "asr",
+      "role": "supplemental",
+      "chars": 9982,
+      "words": 1249
+    },
+    "asr_en_salt": {
+      "clips": 163,
+      "hours": 0.20405711805555557,
+      "speakers": 33,
+      "primary": true,
+      "language": "eng",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 9293,
+      "words": 1514
+    },
+    "asr_en_ami": {
+      "clips": 642,
+      "hours": 0.7403305729166666,
+      "speakers": 4,
+      "primary": true,
+      "language": "eng",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 40727,
+      "words": 8217
+    },
+    "asr_en_afrispeech_regional": {
+      "clips": 288,
+      "hours": 0.7416227777777779,
+      "speakers": 67,
+      "primary": true,
+      "language": "eng",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 28620,
+      "words": 4871
+    },
+    "asr_nde_education": {
+      "clips": 165,
+      "hours": 0.9997076388888888,
+      "speakers": 5,
+      "primary": true,
+      "language": "nde",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 36926,
+      "words": 4014
+    },
+    "asr_nde_health": {
+      "clips": 167,
+      "hours": 0.9986245833333333,
+      "speakers": 5,
+      "primary": true,
+      "language": "nde",
+      "task": "asr",
+      "role": "benchmark",
+      "chars": 37272,
+      "words": 4019
+    },
+    "asr_nde_bible": {
+      "clips": 151,
+      "hours": 0.49991555555555556,
+      "speakers": 2,
+      "primary": false,
+      "language": "nde",
+      "task": "asr",
+      "role": "supplemental",
+      "chars": 19416,
+      "words": 2151
+    },
+    "tts_sna_human_reference": {
+      "clips": 300,
+      "hours": 1.3080305555555556,
+      "speakers": 40,
+      "primary": true,
+      "language": "sna",
+      "task": "tts",
+      "role": "human_reference",
+      "chars": 48372,
+      "words": 5852
+    },
+    "tts_nde_human_reference": {
+      "clips": 300,
+      "hours": 1.5371747395833333,
+      "speakers": 7,
+      "primary": true,
+      "language": "nde",
+      "task": "tts",
+      "role": "human_reference",
+      "chars": 57370,
+      "words": 6260
+    },
+    "tts_sna_kwayedza": {
+      "clips": 32,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "sna",
+      "task": "tts",
+      "role": "sourced_challenge",
+      "chars": 4108,
+      "words": 494
+    },
+    "tts_nde_umthunywa": {
+      "clips": 11,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "nde",
+      "task": "tts",
+      "role": "sourced_challenge",
+      "chars": 1698,
+      "words": 183
+    },
+    "tts_sna_code_switch": {
+      "clips": 10,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "sna",
+      "task": "tts",
+      "role": "sourced_challenge",
+      "chars": 998,
+      "words": 164
+    },
+    "tts_eng_news": {
+      "clips": 24,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "eng",
+      "task": "tts",
+      "role": "supplemental_challenge",
+      "chars": 2747,
+      "words": 429
+    },
+    "tts_sna_drafted_challenge": {
+      "clips": 20,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "sna",
+      "task": "tts",
+      "role": "drafted_challenge",
+      "chars": 2341,
+      "words": 282
+    },
+    "tts_nde_drafted_challenge": {
+      "clips": 20,
+      "hours": 0.0,
+      "speakers": 0,
+      "primary": false,
+      "language": "nde",
+      "task": "tts",
+      "role": "drafted_challenge",
+      "chars": 2152,
+      "words": 233
+    },
+    "tts_sna_clone_reference": {
+      "clips": 1,
+      "hours": 0.0016651157407407409,
+      "speakers": 0,
+      "primary": false,
+      "language": "sna",
+      "task": "tts",
+      "role": "reference",
+      "chars": 58,
+      "words": 7
+    }
+  },
+  "splits": [
+    "test"
+  ],
+  "test_only": true,
+  "test_tuning": false,
+  "selection_used_predictions": false,
+  "historical_test_suite": true,
+  "private": true,
+  "text": "Exact previously frozen ASR references and sourced/curated TTS prompt texts; do not silently renormalize stored text",
+  "scoring": "NFKC, casefold, Unicode punctuation to spaces, whitespace collapse, symbols retained",
+  "aggregation": "ASR primary = equal-config mean per language (curated Shona and Ndebele Bible supplemental). TTS primary = separate human-reference config WER per language; challenge configs and domains (news/narrative/numbers/names_loanwords/code_switch/numbers_currency) reported separately and never averaged into human-reference headlines. No combined cross-language headline.",
+  "english_scope": "AMI, SALT and supplemental English news are supplementary coverage, not evidence of Zimbabwean-accent coverage or a Shona/Ndebele headline",
+  "ndebele_scope": "Zimbabwean Ndebele, ISO nde; not South African Southern Ndebele",
+  "tts_scope": {
+    "human_reference": "Reuses existing ASR human pools, 300 Shona + 300 Ndebele clips; natural durations retained.",
+    "challenge": "Text-only sourced and LLM-drafted panels. Existing 77 prompts received LLM editorial review (3 edits applied); 40 additional prompts are LLM-drafted. Accepted directly by user without independent native-speaker review; treat all challenge results as non-native-reviewed diagnostics.",
+    "clone_reference": "Shipped ~6 s matthew reference; separate config/row, not a scored prompt target.",
+    "generation_outputs": "Generated audio, predictions, latency/cost and score reports stay in S3 evaluation prefixes, never in this dataset."
+  },
+  "sources": {
+    "asr_sna_fleurs": {
+      "dataset": "google/fleurs",
+      "revisions": [
+        "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+      ]
+    },
+    "asr_sna_waxal": {
+      "dataset": "manassehzw/sna-dataset-annotated",
+      "revisions": [
+        "f91b1a79cbac15520d3c808b56e5192bf903f280"
+      ]
+    },
+    "asr_sna_curated_150": {
+      "dataset": "Teleagents curated evaluation; private source",
+      "revisions": [
+        "4c72a535218164cab117126e5bc9c4a4799d3101"
+      ]
+    },
+    "asr_en_salt": {
+      "dataset": "Sunbird/salt",
+      "revisions": [
+        "a0ffb52b49cdf7bf69149e5d418655313ffc41f4"
+      ]
+    },
+    "asr_en_ami": {
+      "dataset": "edinburghcstr/ami",
+      "revisions": [
+        "46f28f2503e2ec48f8867a84eef356c70476beab"
+      ]
+    },
+    "asr_en_afrispeech_regional": {
+      "dataset": "intronhealth/afrispeech-200",
+      "ingestion_dataset": "Professor/afrispeech-200-16khz",
+      "ingestion_revisions": [
+        "2b06673fa2a136cfdbc43b9129aff03fb97d5365"
+      ],
+      "note": "Original source attribution; row-level source_dataset/source_revision retain the exact 16 kHz ingestion mirror lineage."
+    },
+    "asr_nde_education": {
+      "dataset": "Teleagents/zimbabwe-all-speech",
+      "revisions": [
+        "8311f8a494ec7fa1bb6b0df7b69c48f1166cd513"
+      ]
+    },
+    "asr_nde_health": {
+      "dataset": "Teleagents/zimbabwe-all-speech",
+      "revisions": [
+        "8311f8a494ec7fa1bb6b0df7b69c48f1166cd513"
+      ]
+    },
+    "asr_nde_bible": {
+      "dataset": "Teleagents/zimbabwe-all-speech",
+      "revisions": [
+        "8311f8a494ec7fa1bb6b0df7b69c48f1166cd513"
+      ]
+    },
+    "tts_sna_human_reference": {
+      "source_datasets": [
+        "Teleagents curated evaluation; private source",
+        "google/fleurs",
+        "manassehzw/sna-dataset-annotated"
+      ],
+      "source_revisions": [
+        "4c72a535218164cab117126e5bc9c4a4799d3101",
+        "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "f91b1a79cbac15520d3c808b56e5192bf903f280"
+      ],
+      "selection": "Subset of asr_* human pools selected with seed 42, proportional source/speaker/duration-bin strata and SHA256 order; audio bytes and transcripts identical to ASR source rows with new IDs."
+    },
+    "tts_nde_human_reference": {
+      "source_datasets": [
+        "Teleagents/zimbabwe-all-speech"
+      ],
+      "source_revisions": [
+        "8311f8a494ec7fa1bb6b0df7b69c48f1166cd513"
+      ],
+      "selection": "Subset of asr_* human pools selected with seed 42, proportional source/speaker/duration-bin strata and SHA256 order; audio bytes and transcripts identical to ASR source rows with new IDs."
+    },
+    "tts_sna_kwayedza": {
+      "source_datasets": [
+        "Kwayedza (heraldonline.co.zw)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status"
+    },
+    "tts_nde_umthunywa": {
+      "source_datasets": [
+        "uMthunywa (heraldonline.co.zw)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status"
+    },
+    "tts_sna_code_switch": {
+      "source_datasets": [
+        "Chapwanya & Hester Nel, Lingua 327 (2025)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status",
+      "note": "Shona-English code-switching challenge from a peer-reviewed Zimbabwean English corpus; language labels follow source."
+    },
+    "tts_eng_news": {
+      "source_datasets": [
+        "BBC News",
+        "The Herald (heraldonline.co.zw)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status",
+      "note": "Supplemental English news/numbers challenge; not part of the Shona/Ndebele headline."
+    },
+    "tts_sna_drafted_challenge": {
+      "source_datasets": [
+        "LLM-drafted challenge prompt (2026-12-20)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status"
+    },
+    "tts_nde_drafted_challenge": {
+      "source_datasets": [
+        "LLM-drafted challenge prompt (2026-12-20)"
+      ],
+      "source_revisions": [],
+      "source_panel_file": "tts_panels.json",
+      "source_panel_sha256": "81186f6a625b1b840a4b59cfd078f4d81a5609d368850e8c28460bdf50ba91aa",
+      "native_review": "pending; see per-row review_status"
+    },
+    "tts_sna_clone_reference": {
+      "dataset": "Teleagents/taura-tts-0.6b",
+      "revision": "f1d9d9ae222cb4f2d4a899b9b1d4e6e0ebc76364",
+      "path": "references/matthew.wav",
+      "original_source": "JW reference audio shipped as the Taura TTS 0.6B clone preset",
+      "audio_sha256": "9b1a080c6f9d516ac345f8d5bd75cede0087468b93bfc2fc40dbdea7c664b905",
+      "format": "24 kHz mono float32 WAV, stored verbatim as embedded bytes"
+    }
+  },
+  "card_fields_verified": {
+    "asr_sna_fleurs": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_sna_waxal": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_sna_curated_150": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_en_salt": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_en_ami": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_en_afrispeech_regional": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_nde_education": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_nde_health": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "asr_nde_bible": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_sna_human_reference": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_nde_human_reference": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_sna_kwayedza": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_nde_umthunywa": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_sna_code_switch": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_eng_news": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_sna_drafted_challenge": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_nde_drafted_challenge": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ],
+    "tts_sna_clone_reference": [
+      {
+        "name": "id",
+        "dtype": "string"
+      },
+      {
+        "name": "audio",
+        "dtype": "audio"
+      },
+      {
+        "name": "text",
+        "dtype": "string"
+      },
+      {
+        "name": "language",
+        "dtype": "string"
+      },
+      {
+        "name": "domain",
+        "dtype": "string"
+      },
+      {
+        "name": "duration",
+        "dtype": "float64"
+      },
+      {
+        "name": "speaker_id",
+        "dtype": "string"
+      }
+    ]
+  }
+}

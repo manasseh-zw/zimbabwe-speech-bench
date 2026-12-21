@@ -1,0 +1,207 @@
+{
+  "system": "higgs_tts_3",
+  "display_name": "Higgs TTS 3 (open weights, vLLM-Omni)",
+  "rows": 718,
+  "by_status": {
+    "ok": 717,
+    "reference": 1
+  },
+  "by_config": {
+    "tts_eng_news": {
+      "rows": 24,
+      "ok": 24,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_nde_drafted_challenge": {
+      "rows": 20,
+      "ok": 20,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_nde_human_reference": {
+      "rows": 300,
+      "ok": 300,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_nde_umthunywa": {
+      "rows": 11,
+      "ok": 11,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_sna_clone_reference": {
+      "rows": 1,
+      "ok": 0,
+      "reference": 1,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_sna_code_switch": {
+      "rows": 10,
+      "ok": 10,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_sna_drafted_challenge": {
+      "rows": 20,
+      "ok": 20,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_sna_human_reference": {
+      "rows": 300,
+      "ok": 300,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    },
+    "tts_sna_kwayedza": {
+      "rows": 32,
+      "ok": 32,
+      "reference": 0,
+      "failed": 0,
+      "failed_blocked": 0,
+      "failed_unsupported_language": 0,
+      "other_failed": 0
+    }
+  },
+  "plan_counts": {
+    "prompts": 717,
+    "total_with_clone": 718,
+    "pending_synthesis": 717,
+    "failed_blocked": 0,
+    "failed_unsupported_language": 0,
+    "native_language_prompts": 0,
+    "fallback_language_prompts": 717
+  },
+  "blocked": false,
+  "higgs_configuration": {
+    "blocked": false,
+    "missing": [],
+    "model_repo": "bosonai/higgs-tts-3-4b",
+    "model_revision": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8",
+    "runtime": "vllm-omni==0.32.0 / vllm==0.32.0",
+    "weight_commit_pin": true,
+    "api_required": false
+  },
+  "event": "synthesis_complete",
+  "smoke": false,
+  "started_at": "2026-12-21T07:59:03.044109+00:00",
+  "finished_at": "2026-12-21T08:40:57.109099+00:00",
+  "elapsed_seconds": 2514.064612746,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-1057-aws-x86_64-with-glibc2.35",
+    "packages": {
+      "torch": "2.13.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "transformers": "5.19.0",
+      "omnivoice": null,
+      "africa-tts": null,
+      "pocket-tts": null,
+      "africa-g2p": null,
+      "phonemizer": null,
+      "numpy": "2.4.6",
+      "soundfile": "0.14.0",
+      "librosa": null,
+      "jiwer": null,
+      "huggingface-hub": "1.33.0",
+      "boto3": null,
+      "pyarrow": null,
+      "vllm": "0.32.0",
+      "vllm-omni": "0.32.0"
+    },
+    "gpu": "NVIDIA A10G",
+    "torch_cuda": "13.0"
+  },
+  "source_sha256": {
+    "adapters.py": "ff6f4c066170e03a655fe576296461260e92ee141bdafe38708f0d2dc3b01d5a",
+    "synthesize.py": "7e5915e238ddd5dba59b9865bdf3aa18cac196aaf9ca43a7e3cf5fd9cfcbc666",
+    "systems.py": "19f71146b75dc90d75d740c1da136648ef0a0a8fea3dc7bcb724374e955bdfab",
+    "protocol.py": "207c7c82eef78c92657aead1a30c6f24b5ec0a7da42b3cbf81e5e55ee87e3afa"
+  },
+  "spec": {
+    "display_name": "Higgs TTS 3 (open weights, vLLM-Omni)",
+    "kind": "higgs_vllm_local",
+    "env": "vllm",
+    "model_repo": "bosonai/higgs-tts-3-4b",
+    "model_revision": "239f63fb7b02b1aa085f98d9efae5e35cc5523e8",
+    "code_repo": "vllm-project/vllm-omni",
+    "code_revision": "vllm-omni==0.32.0; vllm==0.32.0",
+    "package": "vllm==0.32.0, vllm-omni==0.32.0 (torch cu130 backend)",
+    "license": "Boson Higgs TTS 3 Research and Non-Commercial License (see src/tts/higgs3/MODEL-LICENSE.txt)",
+    "supported_languages": [],
+    "language_map": null,
+    "supports_cloning": true,
+    "register_zimbabwean_ndebele": false,
+    "conditioning": "Open-weight reference-conditioned synthesis with the shared frozen clone reference WAV (24 kHz float32) encoded through the model audio codec and the shared clone transcript. No explicit language control token or language argument is sent; every prompt uses the same reference audio + target text prompt construction. Language labels are descriptive only, not native pronunciation validation.",
+    "language_fallback": {
+      "language_mode": "reference_conditioned_no_language_control",
+      "language_argument": null,
+      "g2p_language": null,
+      "reference_prompt_language": null,
+      "description": "Open-weight Higgs TTS 3 exposes no benchmark language selector. Every row is generated through the same reference-conditioned prompt path with raw target text; this is not evidence of native language support or native pronunciation."
+    },
+    "generation": {
+      "backend": "vllm_omni",
+      "attention_backend": "TRITON_ATTN",
+      "batch_size": 4,
+      "max_model_len": 2048,
+      "gpu_memory_utilization": 0.55,
+      "codec_gpu_memory_utilization": 0.2,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": -1,
+      "max_new_tokens": 1024,
+      "seed": 42,
+      "async_chunk": false,
+      "dtype": "bfloat16",
+      "codec_dtype": "float32",
+      "sampling_rate": 24000
+    },
+    "notes": "Uses pinned open weights bosonai/higgs-tts-3-4b revision 239f63fb, not a hosted alias. Reference-conditioned vLLM-Omni path follows the repository Higgs TTS 3 inference example. Research/non-commercial model license; no API key is required."
+  },
+  "generation": {
+    "backend": "vllm_omni",
+    "attention_backend": "TRITON_ATTN",
+    "batch_size": 4,
+    "max_model_len": 2048,
+    "gpu_memory_utilization": 0.55,
+    "codec_gpu_memory_utilization": 0.2,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": -1,
+    "max_new_tokens": 1024,
+    "seed": 42,
+    "async_chunk": false,
+    "dtype": "bfloat16",
+    "codec_dtype": "float32",
+    "sampling_rate": 24000
+  },
+  "root": "/home/ubuntu/zimbabwe-tts-bench/zimbabwe-tts-bench-20261221a",
+  "synthesis_path": "/home/ubuntu/zimbabwe-tts-bench/zimbabwe-tts-bench-20261221a/synthesis/higgs_tts_3.jsonl"
+}

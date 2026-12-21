@@ -1,0 +1,2320 @@
+{
+  "event": "analysis_complete",
+  "smoke": false,
+  "generated_at": "2026-12-21T08:44:06.568674+00:00",
+  "elapsed_seconds": 8.79170770599967,
+  "protocol": {
+    "release": "20261220a",
+    "benchmark_repo": "Teleagents/zimbabwe-speech-bench",
+    "benchmark_revision": "ed47fc1cfb134e050e18bec3c3d96432ee5d7871",
+    "normalization": "NFKC, casefold, Unicode punctuation to spaces, whitespace collapse; symbols retained",
+    "seed": 42,
+    "bootstrap_replicates": 10000,
+    "bootstrap_unit": "utterance",
+    "bootstrap_seed_rule": "SHA-256(\"42:bootstrap:<config>\") first 8 bytes",
+    "paired_resampling": "same bootstrap indices shared across systems within each config",
+    "displayed_metrics": [
+      "WER",
+      "CER"
+    ],
+    "cross_language_headline": null,
+    "asr": {
+      "repo": "Teleagents/inzwa-asr-0.6b",
+      "revision": "28d2f3f9525e9854411089a5d25968560e4c681e",
+      "dtype": "float32",
+      "decode": "greedy-argmax",
+      "sample_rate": 16000,
+      "normalization": "NFKC, casefold, Unicode punctuation to spaces, whitespace collapse; symbols retained"
+    },
+    "human_reference_rows": 600,
+    "challenge_rows": 117,
+    "clone_reference_rows": 1
+  },
+  "human_reference": {
+    "tts_sna_human_reference": {
+      "rows": 300,
+      "config": "tts_sna_human_reference",
+      "language": "sna",
+      "bootstrap_seed": 8179882626276186624,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.11836734693877551,
+            "cer": 0.015252681216876018,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.11836734693877551,
+            "ci95": [
+              0.10396475770925111,
+              0.13348107739515855
+            ]
+          },
+          "cer": {
+            "estimate": 0.015252681216876018,
+            "ci95": [
+              0.013285662048510949,
+              0.01726136269558738
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.1447278911564626,
+            "cer": 0.019196260902224264,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.1447278911564626,
+            "ci95": [
+              0.12938558959438645,
+              0.16090584028605484
+            ]
+          },
+          "cer": {
+            "estimate": 0.019196260902224264,
+            "ci95": [
+              0.017098212459606497,
+              0.02136426378788191
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.1554421768707483,
+            "cer": 0.027187747777824147,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.1554421768707483,
+            "ci95": [
+              0.13877084014383786,
+              0.1724979658258747
+            ]
+          },
+          "cer": {
+            "estimate": 0.027187747777824147,
+            "ci95": [
+              0.02341812654987601,
+              0.03117475605119757
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.23316326530612244,
+            "cer": 0.06987856278429246,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.23316326530612244,
+            "ci95": [
+              0.21473434051943643,
+              0.25185315919519946
+            ]
+          },
+          "cer": {
+            "estimate": 0.06987856278429246,
+            "ci95": [
+              0.06178888456097911,
+              0.07842483592040837
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.12568027210884353,
+            "cer": 0.01562826023452823,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.12568027210884353,
+            "ci95": [
+              0.11017964071856287,
+              0.14187948589550994
+            ]
+          },
+          "cer": {
+            "estimate": 0.01562826023452823,
+            "ci95": [
+              0.013626056920044925,
+              0.0176841842154596
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.25918367346938775,
+            "cer": 0.05149605642031465,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.25918367346938775,
+            "ci95": [
+              0.24086206896551723,
+              0.27841291190316075
+            ]
+          },
+          "cer": {
+            "estimate": 0.05149605642031465,
+            "ci95": [
+              0.04664953971312353,
+              0.05657377366193249
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "human": {
+          "estimate": {
+            "wer": 0.1758503401360544,
+            "cer": 0.033697784083795854,
+            "reference_words": 5880,
+            "reference_chars": 47926
+          },
+          "wer": {
+            "estimate": 0.1758503401360544,
+            "ci95": [
+              0.15937130302518168,
+              0.19330396475770925
+            ]
+          },
+          "cer": {
+            "estimate": 0.033697784083795854,
+            "ci95": [
+              0.026665261382799326,
+              0.04468559837728195
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "human_reference": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {
+        "taura_tts_0_6b": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.0574829931972789,
+              "ci95": [
+                -0.07283661877714667,
+                -0.04330842391304347
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.018445102866919836,
+              "ci95": [
+                -0.029398831584898553,
+                -0.011653436919439285
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          }
+        },
+        "omnivoice_base": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.03112244897959182,
+              "ci95": [
+                -0.04738367138230781,
+                -0.01624764836668377
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.01450152318157159,
+              "ci95": [
+                -0.02557010264921015,
+                -0.007720500531326582
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.026360544217687076,
+              "ci95": [
+                0.017878631597043157,
+                0.03487161693268562
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.003943579685348246,
+              "ci95": [
+                0.0021489091727722974,
+                0.0057307797652908585
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "africa_tts": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.020408163265306117,
+              "ci95": [
+                -0.03784520968291852,
+                -0.0035472972972973027
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.006510036305971707,
+              "ci95": [
+                -0.01803975149975449,
+                0.0013149385643457627
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.03707482993197278,
+              "ci95": [
+                0.02707797772065125,
+                0.04742027049590916
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.01193506656094813,
+              "ci95": [
+                0.008552711391483683,
+                0.015493976929298088
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "omnivoice_africa": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.05731292517006803,
+              "ci95": [
+                0.039196146819465205,
+                0.07487266553480476
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.0361807787004966,
+              "ci95": [
+                0.02253225383108886,
+                0.04754668276536836
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.11479591836734693,
+              "ci95": [
+                0.10243321422494468,
+                0.12739413108416797
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.054625881567416434,
+              "ci95": [
+                0.0466948257655755,
+                0.0629631180139825
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "higgs_tts_3": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.050170068027210885,
+              "ci95": [
+                -0.06616771559789081,
+                -0.03493301678819738
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.018069523849267622,
+              "ci95": [
+                -0.02889160898193483,
+                -0.011307877147991842
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.007312925170068013,
+              "ci95": [
+                -0.00034019391052900194,
+                0.015115888478333894
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.0003755790176522139,
+              "ci95": [
+                -0.0012778307199168334,
+                0.0020125223613595717
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "mms_tts_sna": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.08333333333333334,
+              "ci95": [
+                0.06492232215862637,
+                0.10175438596491226
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.017798272336518796,
+              "ci95": [
+                0.006132201234643864,
+                0.02631902091604928
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.14081632653061224,
+              "ci95": [
+                0.1268103738632536,
+                0.15525734669611008
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.036243375203438635,
+              "ci95": [
+                0.03187964911549601,
+                0.04074921361166714
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "human": {
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.0574829931972789,
+              "ci95": [
+                0.04330848420305289,
+                0.07285761920640213
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.018445102866919836,
+              "ci95": [
+                0.011653765556173288,
+                0.029441857551523253
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        }
+      }
+    },
+    "tts_nde_human_reference": {
+      "rows": 300,
+      "config": "tts_nde_human_reference",
+      "language": "nde",
+      "bootstrap_seed": 1499331660519123846,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.08024401689347724,
+            "cer": 0.011361625314125934,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.08024401689347724,
+            "ci95": [
+              0.07017543859649122,
+              0.09104023080621894
+            ]
+          },
+          "cer": {
+            "estimate": 0.011361625314125934,
+            "ci95": [
+              0.009490465103879716,
+              0.013419518021499332
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "native": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.2540278429532301,
+            "cer": 0.04215481541783173,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.2540278429532301,
+            "ci95": [
+              0.2317810704566072,
+              0.2774492568323478
+            ]
+          },
+          "cer": {
+            "estimate": 0.04215481541783173,
+            "ci95": [
+              0.037861221664647865,
+              0.04664553041069932
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.6030032848427969,
+            "cer": 0.12361519130711783,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.6030032848427969,
+            "ci95": [
+              0.5754129012153318,
+              0.6299421784653852
+            ]
+          },
+          "cer": {
+            "estimate": 0.12361519130711783,
+            "ci95": [
+              0.11665709462399276,
+              0.13083010307068468
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "ipa_shona_g2p_fallback": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.5252620053183169,
+            "cer": 0.1457190386861572,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.5252620053183169,
+            "ci95": [
+              0.5058210784313726,
+              0.5443097749094916
+            ]
+          },
+          "cer": {
+            "estimate": 0.1457190386861572,
+            "ci95": [
+              0.1360849729113202,
+              0.1555727963606228
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id_ipa_shona_g2p": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.11669012982950101,
+            "cer": 0.01654691537181892,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.11669012982950101,
+            "ci95": [
+              0.10475754803293687,
+              0.12945237721638161
+            ]
+          },
+          "cer": {
+            "estimate": 0.01654691537181892,
+            "ci95": [
+              0.014123431976024264,
+              0.019356222408893495
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.9444705146253715,
+            "cer": 0.2972073762078363,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.9444705146253715,
+            "ci95": [
+              0.9363036834486087,
+              0.9524890546456948
+            ]
+          },
+          "cer": {
+            "estimate": 0.2972073762078363,
+            "ci95": [
+              0.2903852559120684,
+              0.30410247533321794
+            ]
+          },
+          "rows": 300,
+          "supported_language": false,
+          "language_modes": {
+            "fixed_shona_model_no_language_control": 300
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 300,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "human": {
+          "estimate": {
+            "wer": 0.12889097450336306,
+            "cer": 0.02502389126818391,
+            "reference_words": 6393,
+            "reference_chars": 56506
+          },
+          "wer": {
+            "estimate": 0.12889097450336306,
+            "ci95": [
+              0.1157185628742515,
+              0.14285714285714285
+            ]
+          },
+          "cer": {
+            "estimate": 0.02502389126818391,
+            "ci95": [
+              0.020454030698468562,
+              0.03107609137324877
+            ]
+          },
+          "rows": 300,
+          "supported_language": true,
+          "language_modes": {
+            "human_reference": 300
+          },
+          "native_language_rows": 300,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {
+        "taura_tts_0_6b": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.04864695760988583,
+              "ci95": [
+                -0.060350030175015085,
+                -0.0372720063441713
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.013662265954057975,
+              "ci95": [
+                -0.019519300801165332,
+                -0.009247393758875072
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          }
+        },
+        "omnivoice_base": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.12513686844986704,
+              "ci95": [
+                0.10044471706793437,
+                0.15118135376756067
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.017130924149647824,
+              "ci95": [
+                0.010149133855393101,
+                0.023393533674182513
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.17378382605975287,
+              "ci95": [
+                0.15220922677063028,
+                0.1966607802215444
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.0307931901037058,
+              "ci95": [
+                0.026610548015804848,
+                0.03518786893358312
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "africa_tts": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.4741123103394338,
+              "ci95": [
+                0.4443928847641144,
+                0.5041282946967292
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.09859130003893392,
+              "ci95": [
+                0.08965958403208797,
+                0.10718878720667996
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.5227592679493196,
+              "ci95": [
+                0.49537892791127536,
+                0.549968671679198
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.1122535659929919,
+              "ci95": [
+                0.10525013695241124,
+                0.11938269206999452
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "omnivoice_africa": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.39637103081495384,
+              "ci95": [
+                0.37542294678560445,
+                0.4170653907496013
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.1206951474179733,
+              "ci95": [
+                0.10978762051138745,
+                0.1315048743649595
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.44501798842483964,
+              "ci95": [
+                0.4259823332318002,
+                0.4640100803276106
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.13435741337203128,
+              "ci95": [
+                0.1248276973201339,
+                0.14410747730874512
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "higgs_tts_3": {
+          "vs_human": {
+            "wer": {
+              "estimate": -0.012200844673862052,
+              "ci95": [
+                -0.027661227661227653,
+                0.0032941176470588224
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": -0.008476975896364987,
+              "ci95": [
+                -0.014526223005729394,
+                -0.00351786058070952
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.036446112936023775,
+              "ci95": [
+                0.02561349693251533,
+                0.04751830756712774
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.005185290057692988,
+              "ci95": [
+                0.0029045572673381675,
+                0.007651549482343919
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "mms_tts_sna": {
+          "vs_human": {
+            "wer": {
+              "estimate": 0.8155795401220084,
+              "ci95": [
+                0.7998067321629891,
+                0.8311932352020044
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            },
+            "cer": {
+              "estimate": 0.27218348493965244,
+              "ci95": [
+                0.2634178126821908,
+                0.28035127828280076
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "human"
+            }
+          },
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.8642264977318942,
+              "ci95": [
+                0.8506159363792297,
+                0.8772144166157605
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.2858457508937104,
+              "ci95": [
+                0.2788367546432063,
+                0.29279946401495116
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        },
+        "human": {
+          "vs_taura_tts_0_6b": {
+            "wer": {
+              "estimate": 0.04864695760988583,
+              "ci95": [
+                0.03728654237819208,
+                0.06037251123956325
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            },
+            "cer": {
+              "estimate": 0.013662265954057975,
+              "ci95": [
+                0.009248819674441546,
+                0.019538803955193928
+              ],
+              "sign": "system_minus_baseline_positive_is_worse",
+              "baseline": "taura_tts_0_6b"
+            }
+          }
+        }
+      }
+    }
+  },
+  "challenge": {
+    "tts_sna_kwayedza": {
+      "rows": 32,
+      "config": "tts_sna_kwayedza",
+      "language": "sna",
+      "bootstrap_seed": 4864947691204313946,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.056451612903225805,
+            "cer": 0.014112404060410992,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.056451612903225805,
+            "ci95": [
+              0.030501089324618737,
+              0.08522727272727272
+            ]
+          },
+          "cer": {
+            "estimate": 0.014112404060410992,
+            "ci95": [
+              0.005393130854385467,
+              0.026613105699221692
+            ]
+          },
+          "rows": 32,
+          "supported_language": true,
+          "language_modes": {
+            "native": 32
+          },
+          "native_language_rows": 32,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.1028225806451613,
+            "cer": 0.020302054964100025,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.1028225806451613,
+            "ci95": [
+              0.07407407407407407,
+              0.13226452905811623
+            ]
+          },
+          "cer": {
+            "estimate": 0.020302054964100025,
+            "ci95": [
+              0.013823682837767345,
+              0.026820809248554914
+            ]
+          },
+          "rows": 32,
+          "supported_language": true,
+          "language_modes": {
+            "native": 32
+          },
+          "native_language_rows": 32,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.11491935483870967,
+            "cer": 0.022530329289428077,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.11491935483870967,
+            "ci95": [
+              0.07221006564551423,
+              0.166
+            ]
+          },
+          "cer": {
+            "estimate": 0.022530329289428077,
+            "ci95": [
+              0.01274197500612595,
+              0.03388035997882478
+            ]
+          },
+          "rows": 32,
+          "supported_language": true,
+          "language_modes": {
+            "native": 32
+          },
+          "native_language_rows": 32,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.2157258064516129,
+            "cer": 0.07873235949492449,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.2157258064516129,
+            "ci95": [
+              0.156312625250501,
+              0.2787769784172662
+            ]
+          },
+          "cer": {
+            "estimate": 0.07873235949492449,
+            "ci95": [
+              0.050510626552580734,
+              0.10851750682890489
+            ]
+          },
+          "rows": 32,
+          "supported_language": true,
+          "language_modes": {
+            "native": 32
+          },
+          "native_language_rows": 32,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.0625,
+            "cer": 0.01138895766278782,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.0625,
+            "ci95": [
+              0.0379746835443038,
+              0.09032258064516129
+            ]
+          },
+          "cer": {
+            "estimate": 0.01138895766278782,
+            "ci95": [
+              0.00676818950930626,
+              0.016480730223123734
+            ]
+          },
+          "rows": 32,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 32
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 32,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.2540322580645161,
+            "cer": 0.06338202525377569,
+            "reference_words": 496,
+            "reference_chars": 4039
+          },
+          "wer": {
+            "estimate": 0.2540322580645161,
+            "ci95": [
+              0.19114688128772636,
+              0.3161290322580645
+            ]
+          },
+          "cer": {
+            "estimate": 0.06338202525377569,
+            "ci95": [
+              0.04296116504854369,
+              0.08432087511394713
+            ]
+          },
+          "rows": 32,
+          "supported_language": true,
+          "language_modes": {
+            "native": 32
+          },
+          "native_language_rows": 32,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    },
+    "tts_nde_umthunywa": {
+      "rows": 11,
+      "config": "tts_nde_umthunywa",
+      "language": "nde",
+      "bootstrap_seed": 7963472470691382638,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.08648648648648649,
+            "cer": 0.017323775388291517,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 0.08648648648648649,
+            "ci95": [
+              0.02824858757062147,
+              0.15577889447236182
+            ]
+          },
+          "cer": {
+            "estimate": 0.017323775388291517,
+            "ci95": [
+              0.0073439412484700125,
+              0.026651216685979143
+            ]
+          },
+          "rows": 11,
+          "supported_language": true,
+          "language_modes": {
+            "native": 11
+          },
+          "native_language_rows": 11,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.2918918918918919,
+            "cer": 0.05197132616487455,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 0.2918918918918919,
+            "ci95": [
+              0.19254658385093168,
+              0.4074074074074074
+            ]
+          },
+          "cer": {
+            "estimate": 0.05197132616487455,
+            "ci95": [
+              0.03178879310344827,
+              0.0780327868852459
+            ]
+          },
+          "rows": 11,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id": 11
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 11,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.6054054054054054,
+            "cer": 0.14157706093189965,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 0.6054054054054054,
+            "ci95": [
+              0.5058823529411764,
+              0.711764705882353
+            ]
+          },
+          "cer": {
+            "estimate": 0.14157706093189965,
+            "ci95": [
+              0.11152219873150106,
+              0.18105670103092783
+            ]
+          },
+          "rows": 11,
+          "supported_language": false,
+          "language_modes": {
+            "ipa_shona_g2p_fallback": 11
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 11,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.4810810810810811,
+            "cer": 0.12007168458781362,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 0.4810810810810811,
+            "ci95": [
+              0.40217391304347827,
+              0.576271186440678
+            ]
+          },
+          "cer": {
+            "estimate": 0.12007168458781362,
+            "ci95": [
+              0.0893643801132788,
+              0.15255255255255254
+            ]
+          },
+          "rows": 11,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id_ipa_shona_g2p": 11
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 11,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.16216216216216217,
+            "cer": 0.026284348864994027,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 0.16216216216216217,
+            "ci95": [
+              0.10396039603960396,
+              0.23626373626373626
+            ]
+          },
+          "cer": {
+            "estimate": 0.026284348864994027,
+            "ci95": [
+              0.01707317073170732,
+              0.03509592887225082
+            ]
+          },
+          "rows": 11,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 11
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 11,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 1.0216216216216216,
+            "cer": 0.34946236559139787,
+            "reference_words": 185,
+            "reference_chars": 1674
+          },
+          "wer": {
+            "estimate": 1.0216216216216216,
+            "ci95": [
+              0.9593023255813954,
+              1.0821256038647342
+            ]
+          },
+          "cer": {
+            "estimate": 0.34946236559139787,
+            "ci95": [
+              0.3245566899516389,
+              0.3794172349659021
+            ]
+          },
+          "rows": 11,
+          "supported_language": false,
+          "language_modes": {
+            "fixed_shona_model_no_language_control": 11
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 11,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    },
+    "tts_sna_code_switch": {
+      "rows": 10,
+      "config": "tts_sna_code_switch",
+      "language": "eng",
+      "bootstrap_seed": 2100614718340694904,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.15789473684210525,
+            "cer": 0.03608247422680412,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.15789473684210525,
+            "ci95": [
+              0.1037037037037037,
+              0.20930232558139536
+            ]
+          },
+          "cer": {
+            "estimate": 0.03608247422680412,
+            "ci95": [
+              0.021220159151193633,
+              0.05066921606118547
+            ]
+          },
+          "rows": 10,
+          "supported_language": true,
+          "language_modes": {
+            "native": 10
+          },
+          "native_language_rows": 10,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.1286549707602339,
+            "cer": 0.03917525773195876,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.1286549707602339,
+            "ci95": [
+              0.046875,
+              0.23497267759562843
+            ]
+          },
+          "cer": {
+            "estimate": 0.03917525773195876,
+            "ci95": [
+              0.011446409989594173,
+              0.08130081300813008
+            ]
+          },
+          "rows": 10,
+          "supported_language": true,
+          "language_modes": {
+            "native": 10
+          },
+          "native_language_rows": 10,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.15204678362573099,
+            "cer": 0.04845360824742268,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.15204678362573099,
+            "ci95": [
+              0.0738255033557047,
+              0.2537313432835821
+            ]
+          },
+          "cer": {
+            "estimate": 0.04845360824742268,
+            "ci95": [
+              0.0227765726681128,
+              0.08518518518518518
+            ]
+          },
+          "rows": 10,
+          "supported_language": true,
+          "language_modes": {
+            "native": 10
+          },
+          "native_language_rows": 10,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.2222222222222222,
+            "cer": 0.07010309278350516,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.2222222222222222,
+            "ci95": [
+              0.15656565656565657,
+              0.3081761006289308
+            ]
+          },
+          "cer": {
+            "estimate": 0.07010309278350516,
+            "ci95": [
+              0.04580152671755725,
+              0.10307898259705489
+            ]
+          },
+          "rows": 10,
+          "supported_language": true,
+          "language_modes": {
+            "native": 10
+          },
+          "native_language_rows": 10,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.07602339181286549,
+            "cer": 0.023711340206185566,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.07602339181286549,
+            "ci95": [
+              0.03,
+              0.13924050632911392
+            ]
+          },
+          "cer": {
+            "estimate": 0.023711340206185566,
+            "ci95": [
+              0.00639386189258312,
+              0.05236907730673317
+            ]
+          },
+          "rows": 10,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 10
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 10,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.8187134502923976,
+            "cer": 0.3670103092783505,
+            "reference_words": 171,
+            "reference_chars": 970
+          },
+          "wer": {
+            "estimate": 0.8187134502923976,
+            "ci95": [
+              0.610062893081761,
+              0.9473684210526315
+            ]
+          },
+          "cer": {
+            "estimate": 0.3670103092783505,
+            "ci95": [
+              0.21871713985278654,
+              0.4828592268417214
+            ]
+          },
+          "rows": 10,
+          "supported_language": false,
+          "language_modes": {
+            "fixed_shona_model_no_language_control": 8,
+            "native": 2
+          },
+          "native_language_rows": 2,
+          "fallback_or_unnative_rows": 8,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    },
+    "tts_eng_news": {
+      "rows": 24,
+      "config": "tts_eng_news",
+      "language": "eng",
+      "bootstrap_seed": 6138702024497840387,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.15102974828375287,
+            "cer": 0.06282527881040892,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.15102974828375287,
+            "ci95": [
+              0.09887640449438202,
+              0.20956719817767655
+            ]
+          },
+          "cer": {
+            "estimate": 0.06282527881040892,
+            "ci95": [
+              0.03554239170677527,
+              0.09435897435897436
+            ]
+          },
+          "rows": 24,
+          "supported_language": true,
+          "language_modes": {
+            "native": 24
+          },
+          "native_language_rows": 24,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.12356979405034325,
+            "cer": 0.04758364312267658,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.12356979405034325,
+            "ci95": [
+              0.07462686567164178,
+              0.17972350230414746
+            ]
+          },
+          "cer": {
+            "estimate": 0.04758364312267658,
+            "ci95": [
+              0.0220014194464159,
+              0.07735849056603773
+            ]
+          },
+          "rows": 24,
+          "supported_language": true,
+          "language_modes": {
+            "native": 24
+          },
+          "native_language_rows": 24,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.2128146453089245,
+            "cer": 0.10074349442379182,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.2128146453089245,
+            "ci95": [
+              0.12371134020618557,
+              0.31016042780748665
+            ]
+          },
+          "cer": {
+            "estimate": 0.10074349442379182,
+            "ci95": [
+              0.05042958535674262,
+              0.15902578796561603
+            ]
+          },
+          "rows": 24,
+          "supported_language": true,
+          "language_modes": {
+            "native": 24
+          },
+          "native_language_rows": 24,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.19221967963386727,
+            "cer": 0.05427509293680297,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.19221967963386727,
+            "ci95": [
+              0.12240184757505773,
+              0.26849894291754756
+            ]
+          },
+          "cer": {
+            "estimate": 0.05427509293680297,
+            "ci95": [
+              0.03293201133144476,
+              0.07878315132605304
+            ]
+          },
+          "rows": 24,
+          "supported_language": true,
+          "language_modes": {
+            "native": 24
+          },
+          "native_language_rows": 24,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.13043478260869565,
+            "cer": 0.05985130111524164,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.13043478260869565,
+            "ci95": [
+              0.07788944723618091,
+              0.18652849740932642
+            ]
+          },
+          "cer": {
+            "estimate": 0.05985130111524164,
+            "ci95": [
+              0.03063380281690141,
+              0.09429657794676806
+            ]
+          },
+          "rows": 24,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 24
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 24,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.977116704805492,
+            "cer": 0.4754646840148699,
+            "reference_words": 437,
+            "reference_chars": 2690
+          },
+          "wer": {
+            "estimate": 0.977116704805492,
+            "ci95": [
+              0.9586206896551724,
+              0.9916492693110647
+            ]
+          },
+          "cer": {
+            "estimate": 0.4754646840148699,
+            "ci95": [
+              0.4415734670266101,
+              0.510517529215359
+            ]
+          },
+          "rows": 24,
+          "supported_language": false,
+          "language_modes": {
+            "fixed_shona_model_no_language_control": 24
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 24,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    },
+    "tts_sna_drafted_challenge": {
+      "rows": 20,
+      "config": "tts_sna_drafted_challenge",
+      "language": "sna",
+      "bootstrap_seed": 10819470135259719545,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.0763888888888889,
+            "cer": 0.013894919669995658,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.0763888888888889,
+            "ci95": [
+              0.034482758620689655,
+              0.12794612794612795
+            ]
+          },
+          "cer": {
+            "estimate": 0.013894919669995658,
+            "ci95": [
+              0.005887300252312868,
+              0.02509124087591241
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.11458333333333333,
+            "cer": 0.017368649587494574,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.11458333333333333,
+            "ci95": [
+              0.047619047619047616,
+              0.1993006993006993
+            ]
+          },
+          "cer": {
+            "estimate": 0.017368649587494574,
+            "ci95": [
+              0.006877022653721683,
+              0.03262347077480743
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.1597222222222222,
+            "cer": 0.030829353017802867,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.1597222222222222,
+            "ci95": [
+              0.08414239482200647,
+              0.2440677966101695
+            ]
+          },
+          "cer": {
+            "estimate": 0.030829353017802867,
+            "ci95": [
+              0.013836477987421384,
+              0.05219660722053066
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.2986111111111111,
+            "cer": 0.09075119409465914,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.2986111111111111,
+            "ci95": [
+              0.20469798657718122,
+              0.3958333333333333
+            ]
+          },
+          "cer": {
+            "estimate": 0.09075119409465914,
+            "ci95": [
+              0.0574566962399662,
+              0.12735849056603774
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.125,
+            "cer": 0.019539730785931395,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.125,
+            "ci95": [
+              0.05844155844155844,
+              0.20149253731343283
+            ]
+          },
+          "cer": {
+            "estimate": 0.019539730785931395,
+            "ci95": [
+              0.008598452278589854,
+              0.03375527426160337
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.3159722222222222,
+            "cer": 0.06643508467216674,
+            "reference_words": 288,
+            "reference_chars": 2303
+          },
+          "wer": {
+            "estimate": 0.3159722222222222,
+            "ci95": [
+              0.22382671480144403,
+              0.4270833333333333
+            ]
+          },
+          "cer": {
+            "estimate": 0.06643508467216674,
+            "ci95": [
+              0.03863359089060594,
+              0.10470275066548358
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    },
+    "tts_nde_drafted_challenge": {
+      "rows": 20,
+      "config": "tts_nde_drafted_challenge",
+      "language": "nde",
+      "bootstrap_seed": 15451766960643485088,
+      "bootstrap_replicates": 10000,
+      "systems": {
+        "taura_tts_0_6b": {
+          "estimate": {
+            "wer": 0.15,
+            "cer": 0.022243256034074774,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.15,
+            "ci95": [
+              0.09349593495934959,
+              0.2109704641350211
+            ]
+          },
+          "cer": {
+            "estimate": 0.022243256034074774,
+            "ci95": [
+              0.01168770453482936,
+              0.03516377649325626
+            ]
+          },
+          "rows": 20,
+          "supported_language": true,
+          "language_modes": {
+            "native": 20
+          },
+          "native_language_rows": 20,
+          "fallback_or_unnative_rows": 0,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_base": {
+          "estimate": {
+            "wer": 0.39166666666666666,
+            "cer": 0.07051585423568386,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.39166666666666666,
+            "ci95": [
+              0.2928870292887029,
+              0.502092050209205
+            ]
+          },
+          "cer": {
+            "estimate": 0.07051585423568386,
+            "ci95": [
+              0.04738920579201404,
+              0.09697855750487329
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "africa_tts": {
+          "estimate": {
+            "wer": 0.7333333333333333,
+            "cer": 0.1486038807382868,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.7333333333333333,
+            "ci95": [
+              0.6390041493775933,
+              0.825
+            ]
+          },
+          "cer": {
+            "estimate": 0.1486038807382868,
+            "ci95": [
+              0.12176774800188059,
+              0.17450611476952022
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "ipa_shona_g2p_fallback": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "omnivoice_africa": {
+          "estimate": {
+            "wer": 0.5458333333333333,
+            "cer": 0.12210127780407004,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.5458333333333333,
+            "ci95": [
+              0.45098039215686275,
+              0.6437768240343348
+            ]
+          },
+          "cer": {
+            "estimate": 0.12210127780407004,
+            "ci95": [
+              0.08756652152878568,
+              0.16243654822335024
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "auto_language_id_ipa_shona_g2p": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "higgs_tts_3": {
+          "estimate": {
+            "wer": 0.225,
+            "cer": 0.03360151443445338,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.225,
+            "ci95": [
+              0.13559322033898305,
+              0.32051282051282054
+            ]
+          },
+          "cer": {
+            "estimate": 0.03360151443445338,
+            "ci95": [
+              0.01893939393939394,
+              0.05056710775047259
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "reference_conditioned_no_language_control": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        },
+        "mms_tts_sna": {
+          "estimate": {
+            "wer": 0.925,
+            "cer": 0.27496450544249884,
+            "reference_words": 240,
+            "reference_chars": 2113
+          },
+          "wer": {
+            "estimate": 0.925,
+            "ci95": [
+              0.8793103448275862,
+              0.9635627530364372
+            ]
+          },
+          "cer": {
+            "estimate": 0.27496450544249884,
+            "ci95": [
+              0.24988213107024987,
+              0.30109670987038883
+            ]
+          },
+          "rows": 20,
+          "supported_language": false,
+          "language_modes": {
+            "fixed_shona_model_no_language_control": 20
+          },
+          "native_language_rows": 0,
+          "fallback_or_unnative_rows": 20,
+          "failed_requests": 0,
+          "empty_hypotheses": 0,
+          "all_rows_failed": false
+        }
+      },
+      "paired": {}
+    }
+  },
+  "clone_reference": {
+    "rows": 1,
+    "id": "tts-sna-clone-reference:matthew",
+    "text": "Panguva iyoyo, Herodhi, mutongi weruwa, akanzwa nezvaJesu,",
+    "systems": {
+      "taura_tts_0_6b": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "omnivoice_base": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "africa_tts": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "omnivoice_africa": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "higgs_tts_3": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "mms_tts_sna": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      },
+      "human": {
+        "status": "reference",
+        "failure_kind": null,
+        "hypothesis": "panguva iyoyo herodhi mutongi weruwa akanzwa nezvajesu",
+        "wer": 0.0,
+        "cer": 0.0,
+        "reference_words": 7,
+        "reference_chars": 54
+      }
+    }
+  },
+  "notes": [
+    "Human-reference Shona and Ndebele panels are reported separately; no combined cross-language headline is defined.",
+    "Challenge panels are text-only prompts without human reference audio; source challenge rows were LLM-reviewed and drafted challenge rows were LLM-drafted, both without native-speaker review (llm_reviewed_no_native_review / llm_drafted_no_native_review), so these metrics are provisional diagnostics, not native-validated results.",
+    "Rows a system explicitly refuses or fails are kept as empty hypotheses (all deletions), so all_rows_failed=true indicates no measured synthesis coverage for that panel.",
+    "Paired bootstrap resamples the same sentence indices across systems within each panel; intervals are descriptive 95% percentile intervals.",
+    "The clone-reference row is the shared conditioning reference audio, not a synthesized output; it is excluded from human-reference panels and reported separately.",
+    "Unsupported-language rows are attempted only through each model's documented fallback/auto mode and every model prediction records language_mode, language_requested and text_frontend; native_language_rows counts only mode=native rows. Non-native/fallback rows are not native support evidence.",
+    "WER/CER come from frozen Inzwa ASR on generated or human audio; they measure automatic intelligibility, not naturalness or speaker similarity."
+  ],
+  "predictions_sha256": {
+    "taura_tts_0_6b": "5e9916fb826695b2b7fd8d92768799a3933849650e1e0da30e924bdfd3ccb8a9",
+    "omnivoice_base": "3c2db4bf65a7955df4f1235355aa96e3aa232ef8874833c4f43f9ca548db79b3",
+    "africa_tts": "336c2ad39d1d84e79bb850c37bc6a9df6ca8c78533f779b66a01bf1d76fe1de6",
+    "omnivoice_africa": "f54479a7d0e7de548c15e75c446bae1edec79bf7db5e8a62e81f20f01044e29c",
+    "higgs_tts_3": "bf1cb52001193f75ccd6c1d1fb1a86d2780f09f1b104775c4b510694fcc60837",
+    "mms_tts_sna": "05fd92626147fe06891afcc6e47eac4bef1da09d9011e4a03f83718f902c6de9",
+    "human": "d25a036280c0e532df03b5decdd5f41ad32f4895239ff9026a7bdeaa4ac90efa"
+  },
+  "gold_sha256": {
+    "tts": "97b83d3f3917de9e6c2b424cc9c34569505d6568308318d8bf965fa146c847a5",
+    "human": "b692a555cf76b3a2369645513a3321ecad097e8640711ee337e2076194836431"
+  }
+}

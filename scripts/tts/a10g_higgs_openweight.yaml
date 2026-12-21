@@ -1,0 +1,19 @@
+# Open-weight Higgs TTS 3 run on the existing Zimbabwe Speech Bench A10G.
+# Uses `sky exec` on the already-provisioned cluster so existing base/Inzwa envs
+# and mounted files are reused; run_higgs_openweight.sh adds the vLLM env.
+name: zim-tts-higgs-openweight
+workdir: .
+envs:
+  RUN_ID: zimbabwe-tts-bench-20261221a
+  S3_BUCKET: teleagents-research-102431378819-us-east-1
+  S3_PREFIX: benchmarks/tts/zimbabwe-speech-bench-20261221a
+  OLD_S3_PREFIX: benchmarks/tts/zimbabwe-speech-bench-20261220a
+  HF_HOME: /home/ubuntu/hf-cache
+  HF_TOKEN_PATH: /home/ubuntu/.cache/huggingface/token
+  AWS_DEFAULT_REGION: us-east-1
+  PYTHONUNBUFFERED: "1"
+  TOKENIZERS_PARALLELISM: "false"
+  OMP_NUM_THREADS: "4"
+run: |
+  set -euo pipefail
+  bash scripts/tts/run_higgs_openweight.sh
