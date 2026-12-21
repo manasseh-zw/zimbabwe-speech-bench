@@ -1,0 +1,17 @@
+{
+  "run_id": "full-20261207a",
+  "date": "2026-12-07",
+  "deployment": "https://modal.com/apps/h220157r/main/deployed/zimbabwe-asr-bench-full",
+  "execution": "Two deployed scheduled workers, independent of client. No spawn or detach.",
+  "plan_sha256": "51afc5f7d63e195024bc89d2a15026dddeaa2ca48ec58edfbe3b3cf40b0e88b7",
+  "order": [
+    "parakeet",
+    "ctc",
+    "sunflower",
+    "omni"
+  ],
+  "full_clips": 3429,
+  "local_first_inference_confirmed": true,
+  "api_gate": "First successful local inference batch",
+  "outputs": "Modal volume zimbabwe-asr-bench-models/full-runs/full-20261207a"
+}

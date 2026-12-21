@@ -1,0 +1,15 @@
+{
+  "checked_on": "2026-12-07",
+  "model": "Teleagents/inzwa-asr-ctc",
+  "revision": "28d2f3f9525e9854411089a5d25968560e4c681e",
+  "matches_current_hub_head": true,
+  "selected_step": 37500,
+  "languages": [
+    "Shona",
+    "Zimbabwean Ndebele",
+    "English"
+  ],
+  "model_sha256": "5eda23c891e1304ea46c6f038f8a2a6b1f1c2e47e523e4e3c500cea14288a13b",
+  "hub_lfs_checksum_matches_export_receipt": true,
+  "historical_probe_revision_matches": true
+}

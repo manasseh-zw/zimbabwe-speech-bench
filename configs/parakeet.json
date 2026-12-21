@@ -1,0 +1,14 @@
+{
+  "backend": "parakeet",
+  "model": "Teleagents/inzwa-asr-0.6b",
+  "revision": "57eda495ece9cfff21aeee09a870b173a4a7fe5e",
+  "precision": "float32",
+  "batch_sizes": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "max_audio_seconds": 30,
+  "expected_gpu": "NVIDIA A100-SXM4-80GB"
+}

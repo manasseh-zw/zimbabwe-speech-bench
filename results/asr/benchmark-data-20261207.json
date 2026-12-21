@@ -1,0 +1,611 @@
+{
+  "date": "7 December 2026",
+  "run": "full-20261207a",
+  "models": [
+    {
+      "id": "ctc",
+      "name": "Inzwa CTC",
+      "short": "Inzwa CTC",
+      "lab": "Teleagents",
+      "ours": true,
+      "color": "#8dc8b3",
+      "params": 605768601,
+      "paramLabel": "605.8M",
+      "architecture": "Wav2Vec2-BERT \u00b7 CTC",
+      "batch": 4,
+      "url": "https://huggingface.co/Teleagents/inzwa-asr-ctc",
+      "access": "Private research checkpoint at evaluation",
+      "revision": "28d2f3f9525e9854411089a5d25968560e4c681e",
+      "summary": "A compact specialist for Zimbabwe\u2019s three target languages.",
+      "pros": [
+        "Lowest WER on every Ndebele config in this comparison.",
+        "Best Curated 150 result; competitive primary Shona accuracy.",
+        "Fast parallel CTC inference and a self-hosted deployment path."
+      ],
+      "cons": [
+        "English meeting WER trails Parakeet and Scribe.",
+        "The evaluated model is offline; buffered transcription is not native streaming.",
+        "Normalized training labels do not provide native punctuation and capitalization."
+      ],
+      "scores": {
+        "en-afrispeech-regional": {
+          "wer": 0.15944681716493797,
+          "cer": 0.05949452821445122,
+          "reference_words": 4917,
+          "clips": 288,
+          "failed_requests": 0
+        },
+        "en-ami": {
+          "wer": 0.1678696158323632,
+          "cer": 0.06699837430415291,
+          "reference_words": 8590,
+          "clips": 642,
+          "failed_requests": 0
+        },
+        "en-salt": {
+          "wer": 0.045992115637319315,
+          "cer": 0.012264564169951819,
+          "reference_words": 1522,
+          "clips": 163,
+          "failed_requests": 0
+        },
+        "nde-bible": {
+          "wer": 0.06936416184971098,
+          "cer": 0.01270513499205929,
+          "reference_words": 2249,
+          "clips": 151,
+          "failed_requests": 0
+        },
+        "nde-education": {
+          "wer": 0.13879970363052604,
+          "cer": 0.02422050523316346,
+          "reference_words": 4049,
+          "clips": 165,
+          "failed_requests": 0
+        },
+        "nde-health": {
+          "wer": 0.16880236569738788,
+          "cer": 0.036085693339487905,
+          "reference_words": 4058,
+          "clips": 167,
+          "failed_requests": 0
+        },
+        "sna-curated-150": {
+          "wer": 0.057646116893514815,
+          "cer": 0.012461695607763024,
+          "reference_words": 1249,
+          "clips": 150,
+          "failed_requests": 0
+        },
+        "sna-fleurs": {
+          "wer": 0.16128024004500843,
+          "cer": 0.03261608154020385,
+          "reference_words": 15997,
+          "clips": 925,
+          "failed_requests": 0
+        },
+        "sna-waxal": {
+          "wer": 0.19260648272167158,
+          "cer": 0.03201960574817031,
+          "reference_words": 18665,
+          "clips": 778,
+          "failed_requests": 0
+        }
+      },
+      "primary": {
+        "sna": 0.17694336138334,
+        "nde": 0.15380103466395695,
+        "eng": 0.12443618287820683
+      },
+      "rtf": 0.0072814271464211435,
+      "peakGB": 6.086578176,
+      "observedSeconds": 321.0895534259999,
+      "observedAudioHours": 12.2491842361111,
+      "timingScope": "Complete evaluated coverage"
+    },
+    {
+      "id": "parakeet",
+      "name": "Inzwa Parakeet",
+      "short": "Parakeet",
+      "lab": "Teleagents",
+      "ours": true,
+      "color": "#b8a5df",
+      "params": 600000000,
+      "paramLabel": "~600M",
+      "architecture": "FastConformer \u00b7 TDT",
+      "batch": 8,
+      "url": "https://huggingface.co/Teleagents/inzwa-asr-0.6b",
+      "access": "Private research checkpoint at evaluation; size is family-level approximation",
+      "revision": "57eda495ece9cfff21aeee09a870b173a4a7fe5e",
+      "summary": "The fastest local model here, with strong English results.",
+      "pros": [
+        "Fastest measured local inference on the common GPU.",
+        "Lowest primary English WER; leads AMI and SALT.",
+        "Token-and-duration transducer decoding in a roughly 0.6B model."
+      ],
+      "cons": [
+        "Higher primary Shona error than the other four systems.",
+        "Ndebele Bible WER is 35.22%.",
+        "Native streaming behavior was not evaluated in this benchmark."
+      ],
+      "scores": {
+        "en-afrispeech-regional": {
+          "wer": 0.1415497254423429,
+          "cer": 0.05956582183723666,
+          "reference_words": 4917,
+          "clips": 288,
+          "failed_requests": 0
+        },
+        "en-ami": {
+          "wer": 0.06495925494761351,
+          "cer": 0.03231686289965023,
+          "reference_words": 8590,
+          "clips": 642,
+          "failed_requests": 0
+        },
+        "en-salt": {
+          "wer": 0.028252299605781867,
+          "cer": 0.007446342531756461,
+          "reference_words": 1522,
+          "clips": 163,
+          "failed_requests": 0
+        },
+        "nde-bible": {
+          "wer": 0.352156514006225,
+          "cer": 0.05622022233986236,
+          "reference_words": 2249,
+          "clips": 151,
+          "failed_requests": 0
+        },
+        "nde-education": {
+          "wer": 0.1933810817485799,
+          "cer": 0.03548139624088991,
+          "reference_words": 4049,
+          "clips": 165,
+          "failed_requests": 0
+        },
+        "nde-health": {
+          "wer": 0.22301626416954165,
+          "cer": 0.04844008797415081,
+          "reference_words": 4058,
+          "clips": 167,
+          "failed_requests": 0
+        },
+        "sna-curated-150": {
+          "wer": 0.08967173738991192,
+          "cer": 0.017466802860061286,
+          "reference_words": 1249,
+          "clips": 150,
+          "failed_requests": 0
+        },
+        "sna-fleurs": {
+          "wer": 0.24673376258048385,
+          "cer": 0.051362778406946016,
+          "reference_words": 15997,
+          "clips": 925,
+          "failed_requests": 0
+        },
+        "sna-waxal": {
+          "wer": 0.24420037503348513,
+          "cer": 0.044533628933169506,
+          "reference_words": 18665,
+          "clips": 778,
+          "failed_requests": 0
+        }
+      },
+      "primary": {
+        "sna": 0.2454670688069845,
+        "nde": 0.20819867295906078,
+        "eng": 0.07825375999857942
+      },
+      "rtf": 0.0019137710541982328,
+      "peakGB": 5.104477696,
+      "observedSeconds": 84.39168322299858,
+      "observedAudioHours": 12.2491842361111,
+      "timingScope": "Complete evaluated coverage"
+    },
+    {
+      "id": "sunflower",
+      "name": "SunflowerASR",
+      "short": "Sunbird",
+      "lab": "Sunbird AI",
+      "ours": false,
+      "color": "#d7b978",
+      "params": 1543490560,
+      "paramLabel": "1.54B",
+      "architecture": "Whisper large-v3 adaptation",
+      "batch": 4,
+      "url": "https://huggingface.co/Sunbird/SunflowerASR-51-african-languages",
+      "access": "External release; gated model access",
+      "revision": "e6d9c9829807349a652f5a20cf3ae90a0351416a",
+      "summary": "An African-language adaptation with clear domain strengths.",
+      "pros": [
+        "Lowest Shona WAXAL WER: 16.50%.",
+        "Lowest regional AfriSpeech English WER: 9.56%.",
+        "A public 51-language speech model from Sunbird AI."
+      ],
+      "cons": [
+        "English AMI WER is 20.68%; results vary by domain.",
+        "Zimbabwean Ndebele was not evaluated: the published token is Southern Ndebele.",
+        "Autoregressive decoding is slower than the two Inzwa models here."
+      ],
+      "scores": {
+        "en-afrispeech-regional": {
+          "wer": 0.0955867398820419,
+          "cer": 0.041671122518090756,
+          "reference_words": 4917,
+          "clips": 288,
+          "failed_requests": 0
+        },
+        "en-ami": {
+          "wer": 0.20675203725261931,
+          "cer": 0.11845411103995271,
+          "reference_words": 8590,
+          "clips": 642,
+          "failed_requests": 0
+        },
+        "en-salt": {
+          "wer": 0.03942181340341656,
+          "cer": 0.01357862461673237,
+          "reference_words": 1522,
+          "clips": 163,
+          "failed_requests": 0
+        },
+        "sna-curated-150": {
+          "wer": 0.15052041633306645,
+          "cer": 0.023697650663942797,
+          "reference_words": 1249,
+          "clips": 150,
+          "failed_requests": 0
+        },
+        "sna-fleurs": {
+          "wer": 0.1986622491717197,
+          "cer": 0.041275953189882975,
+          "reference_words": 15997,
+          "clips": 925,
+          "failed_requests": 0
+        },
+        "sna-waxal": {
+          "wer": 0.1650147334583445,
+          "cer": 0.02816656872696191,
+          "reference_words": 18665,
+          "clips": 778,
+          "failed_requests": 0
+        }
+      },
+      "primary": {
+        "sna": 0.1818384913150321,
+        "eng": 0.11392019684602593
+      },
+      "rtf": 0.045419617821721235,
+      "peakGB": 8.628935168,
+      "observedSeconds": 1594.3817064289985,
+      "observedAudioHours": 9.750936458333344,
+      "timingScope": "Complete evaluated coverage"
+    },
+    {
+      "id": "omni",
+      "name": "OmniASR LLM 7B v2",
+      "short": "OmniASR 7B",
+      "lab": "Meta",
+      "ours": false,
+      "color": "#dd9b89",
+      "params": 7801041536,
+      "paramLabel": "7.80B",
+      "architecture": "Omnilingual speech encoder + LLM",
+      "batch": 1,
+      "url": "https://github.com/facebookresearch/omnilingual-asr",
+      "access": "External pretrained checkpoint; no Teleagents fine-tuning",
+      "revision": "omnilingual-asr==0.2.0 / omniASR_LLM_7B_v2",
+      "summary": "The strongest FLEURS result, with a much larger compute footprint.",
+      "pros": [
+        "Lowest Shona FLEURS WER: 13.30%.",
+        "Broad multilingual pretrained foundation.",
+        "Lower WER than CTC on the separate matched-overlap Wikitongues diagnostic."
+      ],
+      "cons": [
+        "Largest model and slowest measured local inference in FP32.",
+        "Its WAXAL WER offsets its FLEURS advantage in the primary Shona average.",
+        "Ndebele used automatic decoding; its target-language support is unconfirmed."
+      ],
+      "scores": {
+        "en-afrispeech-regional": {
+          "wer": 0.26316859873906856,
+          "cer": 0.16960752860656614,
+          "reference_words": 4917,
+          "clips": 288,
+          "failed_requests": 0
+        },
+        "en-ami": {
+          "wer": 0.12665890570430732,
+          "cer": 0.06645647568845756,
+          "reference_words": 8590,
+          "clips": 642,
+          "failed_requests": 0
+        },
+        "en-salt": {
+          "wer": 0.04336399474375821,
+          "cer": 0.018177836180464303,
+          "reference_words": 1522,
+          "clips": 163,
+          "failed_requests": 0
+        },
+        "nde-bible": {
+          "wer": 0.20987105380168963,
+          "cer": 0.035150873478030704,
+          "reference_words": 2249,
+          "clips": 151,
+          "failed_requests": 0
+        },
+        "nde-education": {
+          "wer": 0.23042726599160288,
+          "cer": 0.039344621623102635,
+          "reference_words": 4049,
+          "clips": 165,
+          "failed_requests": 0
+        },
+        "nde-health": {
+          "wer": 0.2437161163134549,
+          "cer": 0.04529039615520378,
+          "reference_words": 4058,
+          "clips": 167,
+          "failed_requests": 0
+        },
+        "sna-curated-150": {
+          "wer": 0.0600480384307446,
+          "cer": 0.01338100102145046,
+          "reference_words": 1249,
+          "clips": 150,
+          "failed_requests": 0
+        },
+        "sna-fleurs": {
+          "wer": 0.1330249421766581,
+          "cer": 0.02904492261230653,
+          "reference_words": 15997,
+          "clips": 925,
+          "failed_requests": 0
+        },
+        "sna-waxal": {
+          "wer": 0.22228770425930885,
+          "cer": 0.042056199583311075,
+          "reference_words": 18665,
+          "clips": 778,
+          "failed_requests": 0
+        }
+      },
+      "primary": {
+        "sna": 0.17765632321798347,
+        "nde": 0.2370716911525289,
+        "eng": 0.14439716639571135
+      },
+      "rtf": 0.1603793695228179,
+      "peakGB": 32.40634112,
+      "observedSeconds": 3941.722571174997,
+      "observedAudioHours": 6.827080937500004,
+      "timingScope": "Resumed segment"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "Scribe v3",
+      "short": "ElevenLabs",
+      "lab": "ElevenLabs",
+      "ours": false,
+      "color": "#c9c8c1",
+      "params": null,
+      "paramLabel": "Undisclosed",
+      "architecture": "Hosted file-transcription API",
+      "batch": null,
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+      "access": "Paid hosted API; architecture and hardware undisclosed",
+      "revision": "scribe_v3 \u00b7 evaluated 7 Dec 2026",
+      "summary": "A hosted service with the lowest primary Shona error in this run.",
+      "pros": [
+        "Lowest primary Shona WER: 16.98%.",
+        "All 3,429 file requests completed without recorded failures.",
+        "No client GPU; provider offers timestamps, diarization and keyterms."
+      ],
+      "cons": [
+        "Ndebele WER trails CTC substantially; automatic detection was used.",
+        "Server hardware, model size and inference precision are undisclosed.",
+        "Streaming latency, word boosting and production reliability were not benchmarked."
+      ],
+      "scores": {
+        "en-afrispeech-regional": {
+          "wer": 0.1415497254423429,
+          "cer": 0.08202331301465084,
+          "reference_words": 4917,
+          "clips": 288,
+          "failed_requests": 0
+        },
+        "en-ami": {
+          "wer": 0.08498253783469151,
+          "cer": 0.04569190600522193,
+          "reference_words": 8590,
+          "clips": 642,
+          "failed_requests": 0
+        },
+        "en-salt": {
+          "wer": 0.0328515111695138,
+          "cer": 0.011279018834866403,
+          "reference_words": 1522,
+          "clips": 163,
+          "failed_requests": 0
+        },
+        "nde-bible": {
+          "wer": 0.17563361493997331,
+          "cer": 0.02795129698253044,
+          "reference_words": 2249,
+          "clips": 151,
+          "failed_requests": 0
+        },
+        "nde-education": {
+          "wer": 0.233884909854285,
+          "cer": 0.04063236341717354,
+          "reference_words": 4049,
+          "clips": 165,
+          "failed_requests": 0
+        },
+        "nde-health": {
+          "wer": 0.28437654016757025,
+          "cer": 0.05327323576529366,
+          "reference_words": 4058,
+          "clips": 167,
+          "failed_requests": 0
+        },
+        "sna-curated-150": {
+          "wer": 0.0600480384307446,
+          "cer": 0.01481103166496425,
+          "reference_words": 1249,
+          "clips": 150,
+          "failed_requests": 0
+        },
+        "sna-fleurs": {
+          "wer": 0.15202850534475215,
+          "cer": 0.03487353718384296,
+          "reference_words": 15997,
+          "clips": 925,
+          "failed_requests": 0
+        },
+        "sna-waxal": {
+          "wer": 0.18751674256630058,
+          "cer": 0.03350873444094236,
+          "reference_words": 18665,
+          "clips": 778,
+          "failed_requests": 0
+        }
+      },
+      "primary": {
+        "sna": 0.16977262395552636,
+        "nde": 0.2591307250109276,
+        "eng": 0.0864612581488494
+      },
+      "rtf": null,
+      "peakGB": null,
+      "observedSeconds": null,
+      "observedAudioHours": null,
+      "timingScope": "API request latency is not local inference time"
+    }
+  ],
+  "configs": [
+    {
+      "id": "sna-fleurs",
+      "name": "Shona \u00b7 FLEURS",
+      "language": "sna",
+      "clips": 925,
+      "hours": 3.8181666667,
+      "primary": true
+    },
+    {
+      "id": "sna-waxal",
+      "name": "Shona \u00b7 WAXAL",
+      "language": "sna",
+      "clips": 778,
+      "hours": 3.9984333333,
+      "primary": true
+    },
+    {
+      "id": "sna-curated-150",
+      "name": "Shona \u00b7 Curated 150",
+      "language": "sna",
+      "clips": 150,
+      "hours": 0.2483259896,
+      "primary": false
+    },
+    {
+      "id": "nde-education",
+      "name": "Ndebele \u00b7 Education",
+      "language": "nde",
+      "clips": 165,
+      "hours": 0.9997076389,
+      "primary": true
+    },
+    {
+      "id": "nde-health",
+      "name": "Ndebele \u00b7 Health",
+      "language": "nde",
+      "clips": 167,
+      "hours": 0.9986245833,
+      "primary": true
+    },
+    {
+      "id": "nde-bible",
+      "name": "Ndebele \u00b7 Bible",
+      "language": "nde",
+      "clips": 151,
+      "hours": 0.4999155556,
+      "primary": false
+    },
+    {
+      "id": "en-afrispeech-regional",
+      "name": "English \u00b7 AfriSpeech",
+      "language": "eng",
+      "clips": 288,
+      "hours": 0.7416227778,
+      "primary": true
+    },
+    {
+      "id": "en-ami",
+      "name": "English \u00b7 AMI",
+      "language": "eng",
+      "clips": 642,
+      "hours": 0.7403305729,
+      "primary": true
+    },
+    {
+      "id": "en-salt",
+      "name": "English \u00b7 SALT",
+      "language": "eng",
+      "clips": 163,
+      "hours": 0.2040571181,
+      "primary": true
+    }
+  ],
+  "dataset": {
+    "repo": "Teleagents/zimbabwe-speech-bench",
+    "revision": "643789dc5319267f5f191a72d8d18d1da46d95f4",
+    "manifest_sha256": "e84ff5568b5fae2f23b6d5c03cf4f4d65f1b0989c74d0f3b9cda2d3d44dc924b",
+    "hours": 12.2491842361,
+    "clips": 3429
+  },
+  "measurement": {
+    "hardware": "NVIDIA A100-SXM4-80GB",
+    "precision": "FP32; TF32 disabled",
+    "rtf_definition": "Synchronized inference seconds / audio seconds; includes model frontend and decoding, excludes source audio decode, checkpoint load, warmup, I/O and interruptions",
+    "timing_comparability": "Same GPU model; framework versions, decoding methods and batches differ. Omni speed comes from 1352 resumed clips, 6.82708 audio hours; not the full run. No repeated-run confidence intervals.",
+    "minimum_hardware": "Not established. Peak allocated tensor memory is not a minimum GPU specification."
+  },
+  "sources": [
+    {
+      "label": "Frozen dataset and scoring contract (access required)",
+      "url": "https://huggingface.co/datasets/Teleagents/zimbabwe-speech-bench"
+    },
+    {
+      "label": "Original AfriSpeech-200 source",
+      "url": "https://huggingface.co/datasets/intronhealth/afrispeech-200"
+    },
+    {
+      "label": "Meta OmniASR reference implementation and specifications",
+      "url": "https://github.com/facebookresearch/omnilingual-asr"
+    },
+    {
+      "label": "Sunbird model card and token mappings",
+      "url": "https://huggingface.co/Sunbird/SunflowerASR-51-african-languages"
+    },
+    {
+      "label": "ElevenLabs transcription documentation",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text"
+    },
+    {
+      "label": "ElevenLabs API pricing",
+      "url": "https://elevenlabs.io/pricing/api"
+    },
+    {
+      "label": "Priors design reference \u00b7 MIT licensed source",
+      "url": "https://github.com/adamholter/priors"
+    },
+    {
+      "label": "Slopalytics design reference",
+      "url": "https://slopalytics.com/"
+    }
+  ]
+}

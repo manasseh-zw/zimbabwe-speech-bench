@@ -1,0 +1,18 @@
+{
+  "backend": "sunflower",
+  "model": "Sunbird/SunflowerASR-51-african-languages",
+  "revision": "e6d9c9829807349a652f5a20cf3ae90a0351416a",
+  "precision": "float32",
+  "batch_sizes": [
+    1,
+    2,
+    4
+  ],
+  "max_audio_seconds": 30,
+  "language_tokens": {
+    "sna": 50324,
+    "eng": 50259
+  },
+  "note": "Zimbabwean Ndebele token unresolved. Model card nbl is Southern Ndebele; do not silently map nde to nbl or zul.",
+  "expected_gpu": "NVIDIA A100-SXM4-80GB"
+}

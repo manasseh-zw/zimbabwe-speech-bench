@@ -1,0 +1,71 @@
+{
+  "run_id": "omniasr-ctc-finetune-zsb-20261212",
+  "date": "2026-12-12",
+  "model": "Teleagents/inzwa-asr-omni-1b",
+  "weights_revision": "4762f740012ea84d12556b27bc3a1ecf836234a5",
+  "checkpoint_sha256": "59b4a6bdcceb5f95699f6ee81c5edd043dc92179455a67a1e279a23f655a7c78",
+  "dataset": "Teleagents/zimbabwe-speech-bench@643789dc5319267f5f191a72d8d18d1da46d95f4",
+  "clips": 3429,
+  "audio_hours": 12.249,
+  "hardware": "NVIDIA A10G (g5.xlarge, us-east-1c) \u2014 deviation from standardized A100; accuracy protocol identical (FP32, batch 4, 30s segmentation)",
+  "timing": {
+    "forward_decode_seconds": 384,
+    "wall_decode_loop_seconds": 385,
+    "rtf": 0.00871
+  },
+  "primary_equal_config_wer": {
+    "sna": 0.1821628137783201,
+    "nde": 0.16416273736915005,
+    "eng": 0.09852359676173154
+  },
+  "per_config": {
+    "sna-fleurs": {
+      "wer": 0.16609364255797962,
+      "cer": 0.03186107965269913,
+      "clips": 925
+    },
+    "sna-waxal": {
+      "wer": 0.1982319849986606,
+      "cer": 0.03298787328382927,
+      "clips": 778
+    },
+    "sna-curated-150": {
+      "wer": 0.07846277021617294,
+      "cer": 0.01481103166496425,
+      "clips": 150
+    },
+    "en-salt": {
+      "wer": 0.04204993429697766,
+      "cer": 0.01193604905825668,
+      "clips": 163
+    },
+    "en-ami": {
+      "wer": 0.10058207217694994,
+      "cer": 0.042539041332085324,
+      "clips": 642
+    },
+    "en-afrispeech-regional": {
+      "wer": 0.15293878381126702,
+      "cer": 0.05789042170177878,
+      "clips": 288
+    },
+    "nde-education": {
+      "wer": 0.14941960978019264,
+      "cer": 0.02594662721245,
+      "clips": 165
+    },
+    "nde-health": {
+      "wer": 0.17890586495810745,
+      "cer": 0.037198946482391596,
+      "clips": 167
+    },
+    "nde-bible": {
+      "wer": 0.06536238328145842,
+      "cer": 0.011752249867654843,
+      "clips": 151
+    }
+  },
+  "predictions": "s3://teleagents-research-102431378819-us-east-1/models/asr/omniasr-trilingual/omniasr-trilingual-20261210b/zsb-evaluation/zsb-039000.predictions.jsonl",
+  "registration_record": "shona-speech src/asr/19_zim_speech_bench/results/omniasr-ctc-1b-finetune-20261212/",
+  "note": "Checkpoint frozen by broader-validation selection before any test inference. A100 speed benchmark not measured; do not mix with standardized A100 chart without labeling."
+}

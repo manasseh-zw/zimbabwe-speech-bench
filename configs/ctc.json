@@ -1,0 +1,14 @@
+{
+  "backend": "ctc",
+  "model": "Teleagents/inzwa-asr-ctc",
+  "revision": "28d2f3f9525e9854411089a5d25968560e4c681e",
+  "precision": "float32",
+  "batch_sizes": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "max_audio_seconds": 30,
+  "expected_gpu": "NVIDIA A100-SXM4-80GB"
+}

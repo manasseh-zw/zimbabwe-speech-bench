@@ -1,0 +1,21 @@
+__pycache__/
+*.py[oc]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+data/
+runs/
+*.nemo
+*.safetensors
+*.pt
+.DS_Store
+# Nested site deployment checkout (own git history)
+sites/*/.sites-checkout/
+
+# Local agent tooling (vendored skill docs, not project source)
+.agents/

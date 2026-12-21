@@ -1,0 +1,16 @@
+{
+  "backend": "omni_ctc_fairseq2",
+  "model": "Teleagents/inzwa-asr-omni-1b",
+  "weights_revision": "4762f740012ea84d12556b27bc3a1ecf836234a5",
+  "checkpoint_step": 39000,
+  "checkpoint_sha256": "59b4a6bdcceb5f95699f6ee81c5edd043dc92179455a67a1e279a23f655a7c78",
+  "base_model": "omniASR_CTC_1B_v2",
+  "precision": "float32",
+  "batch_sizes": [
+    4
+  ],
+  "segment_seconds": 30,
+  "expected_gpu": "measured on NVIDIA A10G (not the standardized A100-SXM4-80GB)",
+  "runner": "external fairseq2 recipe-20261210b runtime (historical registration; see results/omni-ctc-finetune-zsb.json)",
+  "note": "Fine-tuned CTC checkpoint; pretrained head retained. Accuracy run only; speed is A10G, excluded from standardized A100 speed comparison."
+}

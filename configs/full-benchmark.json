@@ -1,0 +1,69 @@
+{
+  "run_id": "full-20261207a",
+  "dataset": "Teleagents/zimbabwe-speech-bench",
+  "dataset_revision": "ed47fc1cfb134e050e18bec3c3d96432ee5d7871",
+  "full_manifest_sha256": "dd8c51976437dc4f7103f3d91fdde0f63f261e47082f56cd12d4156b4c59b92c",
+  "manifest_sha256": "4da37754b45d75c0cdbb115287eccb4d243df50af212137d25f67121af774fbb",
+  "manifest_scope": "ASR rows (config in asr_*) filtered from the frozen release manifest",
+  "order": [
+    "parakeet",
+    "ctc",
+    "sunflower",
+    "omni"
+  ],
+  "precision": "float32",
+  "tf32": false,
+  "expected_gpu": "NVIDIA A100-SXM4-80GB",
+  "models": [
+    {
+      "backend": "parakeet",
+      "model": "Teleagents/inzwa-asr-0.6b",
+      "revision": "57eda495ece9cfff21aeee09a870b173a4a7fe5e",
+      "precision": "float32",
+      "max_audio_seconds": 30,
+      "expected_gpu": "NVIDIA A100-SXM4-80GB",
+      "batch_size": 8
+    },
+    {
+      "backend": "ctc",
+      "model": "Teleagents/inzwa-asr-ctc",
+      "revision": "28d2f3f9525e9854411089a5d25968560e4c681e",
+      "precision": "float32",
+      "max_audio_seconds": 30,
+      "expected_gpu": "NVIDIA A100-SXM4-80GB",
+      "batch_size": 4
+    },
+    {
+      "backend": "sunflower",
+      "model": "Sunbird/SunflowerASR-51-african-languages",
+      "revision": "e6d9c9829807349a652f5a20cf3ae90a0351416a",
+      "precision": "float32",
+      "max_audio_seconds": 30,
+      "language_tokens": {
+        "sna": 50324,
+        "eng": 50259
+      },
+      "note": "Zimbabwean Ndebele token unresolved. Model card nbl is Southern Ndebele; do not silently map nde to nbl or zul.",
+      "expected_gpu": "NVIDIA A100-SXM4-80GB",
+      "batch_size": 4
+    },
+    {
+      "backend": "omni",
+      "model": "omniASR_LLM_7B_v2",
+      "precision": "float32",
+      "max_audio_seconds": 30,
+      "language_hints": {
+        "sna": "sna_Latn",
+        "nde": null,
+        "eng": "eng_Latn"
+      },
+      "note": "No Zimbabwean Ndebele code in upstream language list; automatic decoding, explicitly unsupported/unverified coverage. Shona and English are conditioned.",
+      "expected_gpu": "NVIDIA A100-SXM4-80GB",
+      "batch_size": 1
+    }
+  ],
+  "segmentation": "Common contiguous 30-second chunks, concatenate predictions per original clip. Fourteen clips exceed 30 seconds; none dropped or truncated.",
+  "api_nominal_budget_usd": 3,
+  "api_gate": "Start after first successful local-model inference batch",
+  "deployment": "scripts/deploy_workers.py (Modal app zimbabwe-speech-bench-full; historical run receipt in results/full-benchmark-launch.json)"
+}
